@@ -77,7 +77,7 @@ func loadEngine(path string) (engine, error) {
 		if key == "" {
 			return engine{}, errors.New("OPENAI_API_KEY required for openai configuration")
 		}
-		return engine{c, openAI{&http.Client{Timeout: 60 * time.Second}, "https://api.openai.com/v1/chat/completions", key}}, nil
+		return engine{c, openAI{&http.Client{Timeout: 60 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}, "https://api.openai.com/v1/chat/completions", key}}, nil
 	default:
 		return engine{}, fmt.Errorf("unknown provider %q", c.Provider)
 	}

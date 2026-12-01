@@ -1,3 +1,6 @@
 /costwise
 /*.db*
 /costwise-macos-arm64
+.env
+.env.*
+!.env.example

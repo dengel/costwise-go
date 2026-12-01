@@ -1,22 +1,41 @@
 # Costwise Go
 
-Costwise compares the cost and quality of two routing policies on the same tasks. Costwise is an independent, local Go application with SQLite persistence. All tasks, model outputs, usage values, and prices in the demonstration are simulated.
+**What does a cheaper model get wrong?** Costwise runs two routing policies on the same tasks, measures the difference in execution cost, and shows which answers changed. It runs locally with Go and SQLite. The built-in demo needs no API key.
 
-## Start locally
+On the six-task simulated dataset, sending lookup questions to the economy model cuts estimated execution cost by **53.3%**. Five answers still pass. The sixth is potassium: the premium model answers `K`, the economy model answers `P`, and the dashboard links that regression to the routing decision.
 
-From a Git checkout, run `go run .` with the prerequisites below. If using the local Apple Silicon distribution, start its prebuilt binary:
+![Costwise comparing two simulated runs: estimated savings of $0.000294, six baseline passes, five candidate passes, and one regression on T03.](docs/images/run-comparison.jpg)
+
+## Try the demo
+
+From the repository root, with Go 1.27.4 or later and a C compiler installed, run:
 
 ```sh
-./costwise-macos-arm64
+go run .
 ```
 
-Open http://127.0.0.1:8080. First startup evaluates and saves a demonstration pair. Restarting preserves history and does not duplicate the startup pair. Stop the server with Ctrl-C.
+Open [the local dashboard](http://127.0.0.1:8080). Select **T03** to inspect the answers, then **Frontier** to see why both policies earn a point: one costs less and the other passes one more task. First startup saves the sample runs in SQLite. Restarting preserves the history. If you have the local Apple Silicon distribution, you can also start it with `./costwise-macos-arm64`.
 
-To run from source, install Go 1.27.4 or later and a C compiler for the CGO SQLite driver, then run `go run .`. The first source build downloads the dependency pinned in go.mod and go.sum. Running the included binary needs no credentials, compiler, or network service.
+## How a task becomes a comparison
+
+```mermaid
+flowchart TD
+    dataset["Versioned dataset"] --> route["Apply a routing policy to each task"]
+    config["Model tiers and versioned prices"] --> route
+    route --> attempt["Call the chosen model through the mock or OpenAI provider"]
+    attempt -->|Eligible economy failure| fallback["Try premium once"]
+    attempt --> evidence["Score the final answer and record every attempt"]
+    fallback --> evidence
+    evidence --> db[("SQLite run snapshots")]
+    db --> dashboard["Compare matched tasks, costs and pass rates"]
+    db --> export["Export run evidence as JSON"]
+```
+
+The scorer checks the final output against the task’s expected answer. When a call falls back to premium, both attempts contribute usage and timing to the same task. The dashboard compares completed runs with matching tasks, dataset revisions, scoring rules, and execution modes.
 
 ## Run and inspect evaluations
 
-Run `./costwise-macos-arm64 run` from the same directory to append a fresh pair. Pass a single policy such as `run category-v1` to append one run. When using Go directly, the equivalent command is `go run . run`. Refresh the dashboard and select any compatible baseline and candidate. Expand a task to inspect its answer, model, routing reason, and estimated execution cost.
+Run `go run . run` from the same directory to append a fresh pair. Pass a single policy such as `run category-v1` to append one run. Refresh the dashboard and select any compatible baseline and candidate. Expand a task to inspect its answer, model, routing reason, and estimated execution cost.
 
 The environment variable `COSTWISE_DB` selects the SQLite file (default ./costwise.db relative to the process working directory). `COSTWISE_ADDR` selects the HTTP bind address (default 127.0.0.1:8080). The server is intended for trusted local use.
 
@@ -27,37 +46,23 @@ The environment variable `COSTWISE_DB` selects the SQLite file (default ./costwi
 
 ## Load a dataset
 
-Run both policies on the four-task support dataset with `./costwise-macos-arm64 run -dataset support-v1`. The default remains `sample-v1`. To use a file, pass its path, for example `./costwise-macos-arm64 run -dataset datasets/support-v1.json category-v1`. Flags precede policy names. Copy a supplied JSON file to create another dataset. Give it a name and positive version, unique task IDs, lookup or reasoning categories, and nonempty prompts, expected answers and mock model outputs. Exports include a SHA-256 digest of the parsed dataset. Different fixture revisions cannot be compared.
+Run both policies on the four-task support dataset with `go run . run -dataset support-v1`. The default remains `sample-v1`. To use a file, pass its path, for example `go run . run -dataset datasets/support-v1.json category-v1`. Flags precede policy names. Copy a supplied JSON file to create another dataset. Give it a name and positive version, unique task IDs, lookup or reasoning categories, and nonempty prompts, expected answers and mock model outputs. Exports include a SHA-256 digest of the parsed dataset. Different fixture revisions cannot be compared.
 
-To exercise cancellation, run `./costwise-macos-arm64 run -dataset support-v1 -task-delay 2s fixed-v1` and press Ctrl-C after two tasks. Refresh the dashboard and open the incomplete run to inspect its saved results. Each task commits independently. The run stays incomplete until finalization, including after a process crash. Rerunning the command creates a new trial. Startup still creates its initial demo pair atomically.
+To exercise cancellation, run `go run . run -dataset support-v1 -task-delay 2s fixed-v1` and press Ctrl-C after two tasks. Refresh the dashboard and open the incomplete run to inspect its saved results. Each task commits independently. The run stays incomplete until finalization, including after a process crash. Rerunning the command creates a new trial. Startup still creates its initial demo pair atomically.
 
 Each new task records a numeric exact-match metric, simulated tokens and cost, and measured local execution time in nanoseconds. This timing covers the mock routing and scoring path and excludes optional pacing, database writes and network calls. Historical Phase 1 runs remain readable and comparable with one another. They lack dataset digests and timing measurements.
 
-## Demonstration result
-
-| Simulated policy | Passes | Estimated execution cost |
-|---|---:|---:|
-| Fixed premium | 6 / 6 | $0.000552 |
-| Category routing | 5 / 6 | $0.000258 |
-
-The candidate saves $0.000294 (53.3%) and regresses on T03. It routes lookup tasks to economy, which returns P for potassium. The reference answer is K. Both policies route reasoning tasks to premium. This fixture illustrates a trade-off on six tasks. It supplies no evidence of real provider performance.
-
-## Architecture and arithmetic
-
-```text
-CLI / first startup → routing + fixture lookup → exact-match scoring → SQLite
-Browser / REST      ← comparison and recorded attempt evidence     ← SQLite
-```
+## Storage and scoring
 
 The Go standard library handles HTTP, HTML rendering, signals, and JSON. The single third-party Go dependency supplies SQLite through database/sql. CLI evaluations append task results to their run snapshots as they finish. Each snapshot stores task inputs, output, scoring and policy identifiers, model selection, per-attempt usage, and pricing. Readers compare runs by task ID and verify matching dataset, scorer, mode, prompts, and expected answers.
 
 The deterministic fixture estimates input and output tokens separately by rounding byte length divided by four upward. Each attempt multiplies their sum by the model's simulated price in integer microdollars per token. Savings subtract candidate cost from baseline cost. Missing estimates suppress the savings figure. Exact string equality determines a pass and incurs zero judge cost.
 
-## Validation and next phase
+## Validation
 
 Run `go test -race ./...` and `go vet ./...`. The tests cover comparisons, pricing, missing estimates, regression visibility, transactional rollback, reopening SQLite, idempotent seeding, REST responses, and dashboard rendering. GitHub Actions runs both checks on pushes and pull requests.
 
-## Phase 3 routing and pricing
+## Routing and pricing
 
 Run `go run . run -dataset fallback-v1 -config configs/mock-v1.json fixed-v1 category-v1`. Open the first task in the dashboard. The category policy selects economy, records a simulated service failure, then succeeds on premium. Both attempts appear in the task and its cost calculation. Try `complexity-v1` to route reasoning tasks and lookup prompts over 40 words to premium. These complexity labels are deterministic heuristics.
 
@@ -65,9 +70,7 @@ A configuration specifies a version, provider, and a model for each tier. Rates 
 
 For live execution, copy configs/mock-v1.json, set provider to `openai`, choose two Chat Completions model IDs available to your account, supply the applicable rates and a new version, and set `OPENAI_API_KEY` in the environment. Run `go run . run -config path/to/config.json -dataset support-v1`. This sends prompts to OpenAI and can incur charges. Reported token counts and estimated costs have separate fields. Missing usage suppresses comparison savings. Fallback is limited to one different premium model after an economy HTTP 429 or 5xx response. Authentication failures, ambiguous transport errors, and incorrect answers finish the task without a retry.
 
-GitHub Actions runs Go checks on pull requests against main. Phase 4 adds historical analytics and statistical comparisons. Outstanding limits include whole-run JSON writes, local-only execution and a single live provider adapter.
-
-## Phase 4 analytics
+## Reading the analytics
 
 Open the dashboard and select a baseline and candidate. **Task results** reports matched improvements and regressions, pass-rate change in percentage points, and separate 95% Wilson score intervals. These intervals assume binomial sampling. A small curated fixture illustrates the calculation and cannot establish how a policy performs on real workloads.
 

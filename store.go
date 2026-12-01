@@ -15,7 +15,7 @@ func openStore(ctx context.Context, path string) (*sql.DB, error) {
 		return nil, err
 	}
 	db.SetMaxOpenConns(1)
-	_, err = db.ExecContext(ctx, `PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS runs(id INTEGER PRIMARY KEY, snapshot TEXT NOT NULL); CREATE TABLE IF NOT EXISTS demo_seed(version INTEGER PRIMARY KEY);`)
+	_, err = db.ExecContext(ctx, `PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS experiments(id INTEGER PRIMARY KEY, spec TEXT NOT NULL); CREATE TABLE IF NOT EXISTS runs(id INTEGER PRIMARY KEY, snapshot TEXT NOT NULL); CREATE TABLE IF NOT EXISTS demo_seed(version INTEGER PRIMARY KEY);`)
 	if err != nil {
 		db.Close()
 		return nil, err
@@ -44,47 +44,55 @@ func save(ctx context.Context, tx writer, r Run) (int64, error) {
 // startup transaction (both demonstration runs appear together).
 func (e engine) evaluateRuns(ctx context.Context, db writer, d Dataset, delay time.Duration, policies ...string) ([]int64, error) {
 	for _, p := range policies {
-		if p != "fixed-v1" && p != "category-v1" && p != "complexity-v1" {
+		if !validPolicy(p) {
 			return nil, fmt.Errorf("unknown policy %q", p)
 		}
 	}
 	var ids []int64
 	for _, policy := range policies {
 		r := e.newRun(d, policy)
-		id, err := save(ctx, db, r)
+		id, err := e.executeRun(ctx, db, d, delay, r)
 		if err != nil {
 			return ids, err
 		}
 		ids = append(ids, id)
-		for _, t := range d.Tasks {
-			if delay > 0 {
-				select {
-				case <-ctx.Done():
-					return ids, ctx.Err()
-				case <-time.After(delay):
-				}
-			}
-			if err := ctx.Err(); err != nil {
-				return ids, err
-			}
-			result, err := json.Marshal(e.scoreTask(ctx, r, t))
-			if err != nil {
-				return ids, err
-			}
-			// Finish recording a returned attempt even if the caller just canceled.
-			checkpoint, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
-			_, err = db.ExecContext(checkpoint, "UPDATE runs SET snapshot=json_insert(snapshot,'$.Results[#]',json(?)) WHERE id=?", string(result), id)
-			cancel()
-			if err != nil {
-				return ids, err
-			}
-		}
-		_, err = db.ExecContext(ctx, "UPDATE runs SET snapshot=json_set(snapshot,'$.Status','completed') WHERE id=?", id)
-		if err != nil {
-			return ids, err
-		}
 	}
 	return ids, nil
+}
+func (e engine) executeRun(ctx context.Context, db writer, d Dataset, delay time.Duration, r Run) (int64, error) {
+	id, err := save(ctx, db, r)
+	if err != nil {
+		return id, err
+	}
+
+	for _, t := range d.Tasks {
+		if delay > 0 {
+			select {
+			case <-ctx.Done():
+				return id, ctx.Err()
+			case <-time.After(delay):
+			}
+		}
+		if err := ctx.Err(); err != nil {
+			return id, err
+		}
+		result, err := json.Marshal(e.scoreTask(ctx, r, t))
+		if err != nil {
+			return id, err
+		}
+		// Finish recording a returned attempt even if the caller just canceled.
+		checkpoint, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+		_, err = db.ExecContext(checkpoint, "UPDATE runs SET snapshot=json_insert(snapshot,'$.Results[#]',json(?)) WHERE id=?", string(result), id)
+		cancel()
+		if err != nil {
+			return id, err
+		}
+	}
+	_, err = db.ExecContext(ctx, "UPDATE runs SET snapshot=json_set(snapshot,'$.Status','completed') WHERE id=?", id)
+	if err != nil {
+		return id, err
+	}
+	return id, nil
 }
 func seedDemo(ctx context.Context, db *sql.DB) error {
 	tx, err := db.BeginTx(ctx, nil)

@@ -74,6 +74,7 @@ func selectRun(runs []Run, id, policy string) (Run, bool) {
 }
 func handler(db *sql.DB) http.Handler {
 	mux := http.NewServeMux()
+	registerExperiments(mux, db)
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		runs, e := readRuns(r.Context(), db)
 		if e != nil {
@@ -163,6 +164,9 @@ func execute(ctx context.Context, args []string) error {
 		return e
 	}
 	defer db.Close()
+	if len(args) > 0 && args[0] == "experiment" {
+		return experimentCommand(ctx, db, args[1:])
+	}
 	if len(args) > 0 && args[0] == "run" {
 		flags := flag.NewFlagSet("run", flag.ContinueOnError)
 		config := flags.String("config", "", "versioned provider and pricing JSON file")

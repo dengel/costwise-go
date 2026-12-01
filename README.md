@@ -66,3 +66,13 @@ A configuration specifies a version, provider, and a model for each tier. Rates 
 For live execution, copy configs/mock-v1.json, set provider to `openai`, choose two Chat Completions model IDs available to your account, supply the applicable rates and a new version, and set `OPENAI_API_KEY` in the environment. Run `go run . run -config path/to/config.json -dataset support-v1`. This sends prompts to OpenAI and can incur charges. Reported token counts and estimated costs have separate fields. Missing usage suppresses comparison savings. Fallback is limited to one different premium model after an economy HTTP 429 or 5xx response. Authentication failures, ambiguous transport errors, and incorrect answers finish the task without a retry.
 
 GitHub Actions runs Go checks on pull requests against main. Phase 4 adds historical analytics and statistical comparisons. Outstanding limits include whole-run JSON writes, local-only execution and a single live provider adapter.
+
+## Phase 4 analytics
+
+Open the dashboard and select a baseline and candidate. **Task results** reports matched improvements and regressions, pass-rate change in percentage points, and separate 95% Wilson score intervals. These intervals assume binomial sampling. A small curated fixture illustrates the calculation and cannot establish how a policy performs on real workloads.
+
+**Frontier** plots one completed run per point. The horizontal axis uses micro-USD of estimated execution cost per task; the vertical axis uses pass rate. A run is dominated if another compatible run is at least as good on both measures and strictly better on one. Equal points share membership. Selecting the baseline point keeps the current candidate so the comparison still shows the changed tasks.
+
+**Run history** charts cost, savings relative to the selected baseline, pass rate and latency against UTC start time. All charts use the existing dataset, task, scorer and mode compatibility checks. Latency sums recorded attempt durations per task, including fallback, and averages across tasks. Runs with partial cost or timing coverage stay in the table with an unknown value. Missing measurements are omitted from the corresponding plots. Historical timing reflects the instrumentation in use when each run was recorded.
+
+The six-task sample places fixed and category routing on the frontier at 92 and 43 micro-USD per task respectively. T03 explains the one-task difference. Repeated executions remain separate observations. History currently reads full snapshots into memory; indexed summaries and pagination are outstanding for larger histories. Phase 5 introduces experiment management, repeated trials and regression tracking.

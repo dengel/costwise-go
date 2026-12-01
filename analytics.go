@@ -47,7 +47,8 @@ type analytics struct {
 	History             []observation
 	Charts              []plot
 	Frontier            plot
-	SavingsPercent      *float64
+	SavingsPercent      float64
+	HasSavingsPercent   bool
 }
 
 func observe(r Run, t Totals) observation {
@@ -101,7 +102,8 @@ func analyze(v comparison, runs []Run) analytics {
 	a.Delta = a.Candidate.Rate - a.Baseline.Rate
 	if v.Complete && v.A.Cost > 0 {
 		pct := 100 * float64(v.Savings) / float64(v.A.Cost)
-		a.SavingsPercent = &pct
+		a.SavingsPercent = pct
+		a.HasSavingsPercent = true
 	}
 	for _, p := range v.Rows {
 		if p.A.Passed && !p.B.Passed {

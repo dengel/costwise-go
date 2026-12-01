@@ -1,4 +1,4 @@
-{{define "delta"}}<article><b>Pass-rate change {{printf "%+.1f" .Delta}} percentage points</b>{{with .SavingsPercent}} · {{printf "%.1f" .}}% cost savings{{end}}
+{{define "delta"}}<article><b>Pass-rate change {{printf "%+.1f" .Delta}} percentage points</b>{{if .HasSavingsPercent}} · {{printf "%.1f" .SavingsPercent}}% cost savings{{end}}
 <p>95% Wilson intervals · Baseline {{printf "%.1f–%.1f%%" .Baseline.Low .Baseline.High}} · Candidate {{printf "%.1f–%.1f%%" .Candidate.Low .Candidate.High}}</p>
 <p>Regressed ({{len .Regressed}}) {{range .Regressed}}<a href="#task-{{.}}">{{.}}</a> {{end}} · Improved ({{len .Improved}}) {{range .Improved}}<a href="#task-{{.}}">{{.}}</a> {{end}}</p></article>{{end}}
 

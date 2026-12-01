@@ -54,7 +54,7 @@ func TestSampleAnalytics(t *testing.T) {
 	missing.Results = append([]Result(nil), missing.Results...)
 	missing.Results[0].Attempts = []Attempt{{UsageSource: "unknown"}}
 	a := analyze(v, append(runs, incomplete, other, missing))
-	if len(a.History) != 3 || len(a.Frontier.Dots) != 2 || len(a.Regressed) != 1 || a.Regressed[0] != "T03" || math.Abs(a.Delta+100.0/6) > .0001 || a.SavingsPercent == nil || math.Abs(*a.SavingsPercent-53.26087) > .001 {
+	if len(a.History) != 3 || len(a.Frontier.Dots) != 2 || len(a.Regressed) != 1 || a.Regressed[0] != "T03" || math.Abs(a.Delta+100.0/6) > .0001 || !a.HasSavingsPercent || math.Abs(a.SavingsPercent-53.26087) > .001 {
 		t.Fatal(a)
 	}
 	for _, dot := range a.Frontier.Dots {

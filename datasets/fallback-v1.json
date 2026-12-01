@@ -1,0 +1,23 @@
+{
+  "name": "fallback",
+  "version": 1,
+  "tasks": [
+    {
+      "id": "S01",
+      "category": "lookup",
+      "prompt": "Return the HTTP status for Too Many Requests.",
+      "expected": "429",
+      "premium": "429",
+      "economy": "429",
+      "MockEconomyUnavailable": true
+    },
+    {
+      "id": "S02",
+      "category": "reasoning",
+      "prompt": "A job fails twice, then succeeds. Return its attempt count.",
+      "expected": "3",
+      "premium": "3",
+      "economy": "2"
+    }
+  ]
+}

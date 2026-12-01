@@ -159,6 +159,7 @@ func execute(ctx context.Context, args []string) error {
 	defer db.Close()
 	if len(args) > 0 && args[0] == "run" {
 		flags := flag.NewFlagSet("run", flag.ContinueOnError)
+		config := flags.String("config", "", "versioned provider and pricing JSON file")
 		source := flags.String("dataset", "sample-v1", "embedded dataset name or JSON file path")
 		delay := flags.Duration("task-delay", 0, "pause before each simulated task")
 		if err := flags.Parse(args[1:]); err != nil {
@@ -175,7 +176,11 @@ func execute(ctx context.Context, args []string) error {
 		if len(policies) == 0 {
 			policies = []string{"fixed-v1", "category-v1"}
 		}
-		ids, e := evaluateRuns(ctx, db, d, *delay, policies...)
+		eng, err := loadEngine(*config)
+		if err != nil {
+			return err
+		}
+		ids, e := eng.evaluateRuns(ctx, db, d, *delay, policies...)
 		if e == nil {
 			fmt.Println("Saved runs", ids)
 		}

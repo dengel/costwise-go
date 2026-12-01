@@ -42,15 +42,15 @@ func save(ctx context.Context, tx writer, r Run) (int64, error) {
 
 // evaluateRuns accepts either the database (durable per-task writes) or the
 // startup transaction (both demonstration runs appear together).
-func evaluateRuns(ctx context.Context, db writer, d Dataset, delay time.Duration, policies ...string) ([]int64, error) {
+func (e engine) evaluateRuns(ctx context.Context, db writer, d Dataset, delay time.Duration, policies ...string) ([]int64, error) {
 	for _, p := range policies {
-		if p != "fixed-v1" && p != "category-v1" {
+		if p != "fixed-v1" && p != "category-v1" && p != "complexity-v1" {
 			return nil, fmt.Errorf("unknown policy %q", p)
 		}
 	}
 	var ids []int64
 	for _, policy := range policies {
-		r := newRun(d, policy)
+		r := e.newRun(d, policy)
 		id, err := save(ctx, db, r)
 		if err != nil {
 			return ids, err
@@ -67,11 +67,14 @@ func evaluateRuns(ctx context.Context, db writer, d Dataset, delay time.Duration
 			if err := ctx.Err(); err != nil {
 				return ids, err
 			}
-			result, err := json.Marshal(scoreTask(r, t))
+			result, err := json.Marshal(e.scoreTask(ctx, r, t))
 			if err != nil {
 				return ids, err
 			}
-			_, err = db.ExecContext(ctx, "UPDATE runs SET snapshot=json_insert(snapshot,'$.Results[#]',json(?)) WHERE id=?", string(result), id)
+			// Finish recording a returned attempt even if the caller just canceled.
+			checkpoint, cancel := context.WithTimeout(context.WithoutCancel(ctx), 5*time.Second)
+			_, err = db.ExecContext(checkpoint, "UPDATE runs SET snapshot=json_insert(snapshot,'$.Results[#]',json(?)) WHERE id=?", string(result), id)
+			cancel()
 			if err != nil {
 				return ids, err
 			}
@@ -102,7 +105,11 @@ func seedDemo(ctx context.Context, db *sql.DB) error {
 		if err != nil {
 			return err
 		}
-		if _, err = evaluateRuns(ctx, tx, d, 0, "fixed-v1", "category-v1"); err != nil {
+		e, err := loadEngine("")
+		if err != nil {
+			return err
+		}
+		if _, err = e.evaluateRuns(ctx, tx, d, 0, "fixed-v1", "category-v1"); err != nil {
 			return err
 		}
 	}

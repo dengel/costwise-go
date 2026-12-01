@@ -57,4 +57,12 @@ The deterministic fixture estimates input and output tokens separately by roundi
 
 Run `go test -race ./...` and `go vet ./...`. The tests cover comparisons, pricing, missing estimates, regression visibility, transactional rollback, reopening SQLite, idempotent seeding, REST responses, and dashboard rendering. GitHub Actions runs both checks on pushes and pull requests.
 
-Phase 2 supports local JSON datasets and per-task checkpoints. The store still reads complete snapshots and rewrites a run's JSON on each task append. Larger datasets warrant indexed per-task rows and paginated history. Phase 3 should add provider interfaces, configurable versioned pricing and fallback accounting.
+## Phase 3 routing and pricing
+
+Run `go run . run -dataset fallback-v1 -config configs/mock-v1.json fixed-v1 category-v1`. Open the first task in the dashboard. The category policy selects economy, records a simulated service failure, then succeeds on premium. Both attempts appear in the task and its cost calculation. Try `complexity-v1` to route reasoning tasks and lookup prompts over 40 words to premium. These complexity labels are deterministic heuristics.
+
+A configuration specifies a version, provider, and a model for each tier. Rates are integer micro-USD per **1,000 tokens**, with separate input, cached input, and output rates. For example, $1 per million tokens is 1,000 in these units. Cost applies the cached rate only to the cached subset of input tokens and rounds once per attempt. The complete configuration is saved with each run. Older snapshots retain their original pricing.
+
+For live execution, copy configs/mock-v1.json, set provider to `openai`, choose two Chat Completions model IDs available to your account, supply the applicable rates and a new version, and set `OPENAI_API_KEY` in the environment. Run `go run . run -config path/to/config.json -dataset support-v1`. This sends prompts to OpenAI and can incur charges. Reported token counts and estimated costs have separate fields. Missing usage suppresses comparison savings. Fallback is limited to one different premium model after an economy HTTP 429 or 5xx response. Authentication failures, ambiguous transport errors, and incorrect answers finish the task without a retry.
+
+GitHub Actions runs Go checks on pull requests against main. Phase 4 adds historical analytics and statistical comparisons. Outstanding limits include whole-run JSON writes, local-only execution and a single live provider adapter.

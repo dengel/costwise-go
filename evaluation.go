@@ -25,6 +25,7 @@ type Result struct {
 	MetricScores                                   map[string]int `json:",omitempty"`
 }
 type Run struct {
+	Trial                                  *trialRef `json:",omitempty"`
 	ID                                     int64
 	Dataset, Scorer, Policy, Mode, Created string
 	DatasetHash, Status                    string

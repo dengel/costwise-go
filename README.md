@@ -79,3 +79,20 @@ Open the dashboard and select a baseline and candidate. **Task results** reports
 **Run history** charts cost, savings relative to the selected baseline, pass rate and latency against UTC start time. All charts use the existing dataset, task, scorer and mode compatibility checks. Latency sums recorded attempt durations per task, including fallback, and averages across tasks. Runs with partial cost or timing coverage stay in the table with an unknown value. Missing measurements are omitted from the corresponding plots. Historical timing reflects the instrumentation in use when each run was recorded.
 
 The six-task sample places fixed and category routing on the frontier at 92 and 43 micro-USD per task respectively. T03 explains the one-task difference. Repeated executions remain separate observations. History currently reads full snapshots into memory; indexed summaries and pagination are outstanding for larger histories. Phase 5 introduces experiment management, repeated trials and regression tracking.
+
+## Named experiments
+
+Run a matched baseline and candidate three times, then open **Experiments** in the dashboard to revisit the results.
+
+```sh
+go run . experiment -name "Lookup routing" -dataset sample-v1 -trials 3 \
+  -baseline fixed-v1 -candidate category-v1
+```
+
+Each trial runs the baseline and then the candidate on the same loaded dataset and provider configuration. The CLI accepts the same dataset files and optional `-config` as the run command. A live configuration invokes the provider for every trial. Each invocation creates a new experiment ID and preserves earlier history.
+
+The report shows observed pass-rate and execution-cost ranges across completed pairs, savings for each pair, and per-task regressions. A flaky result means the same policy both passed and failed that task across observed pairs. Known-cost counts indicate coverage. Interrupted pairs remain inspectable and contribute no paired statistics.
+
+The default deterministic example creates six runs over six unique tasks. T03 regresses in all three pairs, each saving 53.3% in simulated execution cost. Repetition checks reproducibility. It does not increase the number of independent tasks.
+
+Experiment creation currently uses the CLI and runs sequentially. Phase 6 covers packaging, deployment and operational readiness.

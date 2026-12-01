@@ -1,0 +1,54 @@
+{
+  "name": "sample",
+  "version": 1,
+  "tasks": [
+    {
+      "id": "T01",
+      "category": "lookup",
+      "prompt": "Which city is the capital of Peru?",
+      "expected": "Lima",
+      "premium": "Lima",
+      "economy": "Lima"
+    },
+    {
+      "id": "T02",
+      "category": "lookup",
+      "prompt": "Return the HTTP status code for Created.",
+      "expected": "201",
+      "premium": "201",
+      "economy": "201"
+    },
+    {
+      "id": "T03",
+      "category": "lookup",
+      "prompt": "Give the chemical symbol for potassium.",
+      "expected": "K",
+      "premium": "K",
+      "economy": "P"
+    },
+    {
+      "id": "T04",
+      "category": "reasoning",
+      "prompt": "A train travels 72 km in 45 minutes. Return its speed in km/h.",
+      "expected": "96",
+      "premium": "96",
+      "economy": "90"
+    },
+    {
+      "id": "T05",
+      "category": "reasoning",
+      "prompt": "Return the median of 4, 7, 15, 18.",
+      "expected": "11",
+      "premium": "11",
+      "economy": "7"
+    },
+    {
+      "id": "T06",
+      "category": "lookup",
+      "prompt": "How many bytes are in a kibibyte?",
+      "expected": "1024",
+      "premium": "1024",
+      "economy": "1024"
+    }
+  ]
+}

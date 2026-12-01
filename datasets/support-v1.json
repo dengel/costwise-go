@@ -1,0 +1,38 @@
+{
+  "name": "support",
+  "version": 1,
+  "tasks": [
+    {
+      "id": "S01",
+      "category": "lookup",
+      "prompt": "Return the HTTP status for Too Many Requests.",
+      "expected": "429",
+      "premium": "429",
+      "economy": "429"
+    },
+    {
+      "id": "S02",
+      "category": "reasoning",
+      "prompt": "A job fails twice, then succeeds. Return its attempt count.",
+      "expected": "3",
+      "premium": "3",
+      "economy": "2"
+    },
+    {
+      "id": "S03",
+      "category": "lookup",
+      "prompt": "Return the standard HTTPS port.",
+      "expected": "443",
+      "premium": "443",
+      "economy": "80"
+    },
+    {
+      "id": "S04",
+      "category": "reasoning",
+      "prompt": "A queue drains 12 jobs/minute. Minutes for 60 jobs?",
+      "expected": "5",
+      "premium": "5",
+      "economy": "5"
+    }
+  ]
+}

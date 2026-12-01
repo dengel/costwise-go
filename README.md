@@ -8,7 +8,9 @@ On the six-task simulated dataset, sending lookup questions to the economy model
 
 ## Try the demo
 
-From the repository root, with Go 1.27.4 or later and a C compiler installed, run:
+From the repository root with Docker Compose v2 installed, run `docker compose up --build`. Open [the dashboard](http://127.0.0.1:8080). To use a different local port, run `COSTWISE_PORT=8085 docker compose up --build`. The named volume retains runs and experiments when containers are recreated. From another terminal, run `docker compose exec costwise costwise experiment -name "Lookup routing" -trials 3`.
+
+To run directly from source with Go 1.27.4 or later and a C compiler installed, run:
 
 ```sh
 go run .

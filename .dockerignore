@@ -1,0 +1,9 @@
+**
+!go.mod
+!go.sum
+!*.go
+!*.html
+!configs/
+!configs/*.json
+!datasets/
+!datasets/*.json

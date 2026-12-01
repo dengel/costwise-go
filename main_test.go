@@ -12,15 +12,24 @@ import (
 	"testing"
 )
 
+func testEngine(t *testing.T) engine {
+	t.Helper()
+	e, err := loadEngine("")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return e
+}
 func TestComparison(t *testing.T) {
 	d, err := loadDataset("sample-v1")
 	if err != nil {
 		t.Fatal(err)
 	}
 	makeRun := func(p string) Run {
-		r := newRun(d, p)
+		eng := testEngine(t)
+		r := eng.newRun(d, p)
 		for _, task := range d.Tasks {
-			r.Results = append(r.Results, scoreTask(r, task))
+			r.Results = append(r.Results, eng.scoreTask(context.Background(), r, task))
 		}
 		r.Status = "completed"
 		return r
@@ -32,7 +41,7 @@ func TestComparison(t *testing.T) {
 	}
 	for _, r := range b.Results {
 		p := r.Attempts[0]
-		want := int64(p.InputTokens+p.OutputTokens) * b.Prices[p.Model]
+		want := int64(p.InputTokens+p.OutputTokens) * (*b.Configuration.Tiers[p.Tier].Input) / 1000
 		if *p.EstimatedMicroUSD != want {
 			t.Fatal("pricing", r.ID)
 		}
@@ -66,7 +75,7 @@ func TestStartupPersistenceAndDashboard(t *testing.T) {
 	if e = seedDemo(ctx, db); e != nil {
 		t.Fatal(e)
 	}
-	if _, e = evaluateRuns(ctx, db, Dataset{}, 0, "fixed-v1", "bad"); e == nil {
+	if _, e = testEngine(t).evaluateRuns(ctx, db, Dataset{}, 0, "fixed-v1", "bad"); e == nil {
 		t.Fatal("invalid policy committed")
 	}
 	h := handler(db)
@@ -111,7 +120,7 @@ func TestInterruptedEvaluation(t *testing.T) {
 		t.Fatal(err)
 	}
 	stop := &cancelAfterTask{writer: db, cancel: cancel}
-	_, err = evaluateRuns(ctx, stop, d, 0, "category-v1")
+	_, err = testEngine(t).evaluateRuns(ctx, stop, d, 0, "category-v1")
 	if !errors.Is(err, context.Canceled) {
 		t.Fatal(err)
 	}

@@ -14,7 +14,10 @@ import (
 //go:embed datasets/*.json
 var fixtures embed.FS
 
-type Task struct{ ID, Category, Prompt, Expected, Premium, Economy string }
+type Task struct {
+	ID, Category, Prompt, Expected, Premium, Economy string
+	MockEconomyUnavailable                           bool `json:",omitempty"`
+}
 type Dataset struct {
 	Name    string
 	Version int
@@ -27,7 +30,7 @@ func loadDataset(source string) (Dataset, error) {
 	var raw []byte
 	var err error
 	switch source {
-	case "sample-v1", "support-v1":
+	case "sample-v1", "support-v1", "fallback-v1":
 		raw, err = fixtures.ReadFile("datasets/" + source + ".json")
 	default:
 		raw, err = os.ReadFile(source)

@@ -1,0 +1,8 @@
+{
+  "version": "mock-v1",
+  "provider": "mock",
+  "tiers": {
+    "economy": {"model":"economy","input":1000,"cached":1000,"output":1000},
+    "premium": {"model":"premium","input":8000,"cached":8000,"output":8000}
+  }
+}

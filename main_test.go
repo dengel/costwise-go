@@ -92,7 +92,7 @@ func TestStartupPersistenceAndDashboard(t *testing.T) {
 		if w.Code != 200 {
 			t.Fatal(url, w.Code)
 		}
-		if url == "/" && (!strings.Contains(body, "Pass → Fail") || !strings.Contains(body, "Candidate JSON") || !strings.Contains(body, "Lookup category selects economy")) {
+		if url == "/" && (!strings.Contains(body, "53.3% cost savings") || !strings.Contains(body, "Pass → Fail") || !strings.Contains(body, "Candidate JSON") || !strings.Contains(body, "Lookup category selects economy")) {
 			t.Fatal("dashboard incomplete", body)
 		}
 		if url == "/api/runs" {

@@ -20,10 +20,15 @@ import (
 
 //go:embed dashboard.html
 var dashboard string
-var page = template.Must(template.New("dashboard").Funcs(template.FuncMap{"usd": func(n int64) string { return fmt.Sprintf("$%.6f", float64(n)/1e6) }}).Parse(dashboard))
+
+//go:embed analytics.html
+var analyticsTemplate string
+
+var page = template.Must(template.New("dashboard").Funcs(template.FuncMap{"usd": func(n int64) string { return fmt.Sprintf("$%.6f", float64(n)/1e6) }}).Parse(dashboard + analyticsTemplate))
 
 type pair struct{ A, B Result }
 type comparison struct {
+	Analytics       analytics
 	Runs, Partial   []Run
 	Base, Candidate Run
 	A, B            Totals
@@ -116,6 +121,7 @@ func handler(db *sql.DB) http.Handler {
 		}
 		v.Runs = finished
 		v.Partial = partial
+		v.Analytics = analyze(v, finished)
 		if e := page.Execute(w, v); e != nil {
 			slog.Error("render dashboard", "error", e)
 		}

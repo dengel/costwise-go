@@ -202,7 +202,7 @@ func execute(ctx context.Context, args []string) error {
 	if e = seedDemo(ctx, db); e != nil {
 		return e
 	}
-	srv := http.Server{Addr: env("COSTWISE_ADDR", "127.0.0.1:8080"), Handler: handler(db), ReadHeaderTimeout: 5 * time.Second}
+	srv := http.Server{Addr: env("COSTWISE_ADDR", "127.0.0.1:8080"), Handler: handler(db), ReadHeaderTimeout: 5 * time.Second, IdleTimeout: 60 * time.Second, WriteTimeout: 60 * time.Second}
 	done := make(chan error, 1)
 	go func() { done <- srv.ListenAndServe() }()
 	slog.Info("serving dashboard", "address", srv.Addr)

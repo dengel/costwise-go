@@ -98,3 +98,7 @@ The report shows observed pass-rate and execution-cost ranges across completed p
 The default deterministic example creates six runs over six unique tasks. T03 regresses in all three pairs, each saving 53.3% in simulated execution cost. Repetition checks reproducibility. It does not increase the number of independent tasks.
 
 Experiment creation currently uses the CLI and runs sequentially. Phase 6 covers packaging, deployment and operational readiness.
+
+## Deployment and releases
+
+The [deployment guide](docs/deployment.md) covers configuration, trusted access, SQLite backups, container upgrades, tagged image releases and rollback.

@@ -178,17 +178,17 @@ func execute(ctx context.Context, args []string) error {
 		if *delay < 0 {
 			return errors.New("negative task delay")
 		}
-		d, err := loadDataset(*source)
+		eng, err := loadEngine(*config)
+		if err != nil {
+			return err
+		}
+		d, err := loadDataset(*source, eng.config.Provider)
 		if err != nil {
 			return err
 		}
 		policies := flags.Args()
 		if len(policies) == 0 {
 			policies = []string{"fixed-v1", "category-v1"}
-		}
-		eng, err := loadEngine(*config)
-		if err != nil {
-			return err
 		}
 		ids, e := eng.evaluateRuns(ctx, db, d, *delay, policies...)
 		if e == nil {

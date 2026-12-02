@@ -48,7 +48,15 @@ The environment variable `COSTWISE_DB` selects the SQLite file (default ./costwi
 
 ## Load a dataset
 
-Run both policies on the four-task support dataset with `go run . run -dataset support-v1`. The default remains `sample-v1`. To use a file, pass its path, for example `go run . run -dataset datasets/support-v1.json category-v1`. Flags precede policy names. Copy a supplied JSON file to create another dataset. Give it a name and positive version, unique task IDs, lookup or reasoning categories, and nonempty prompts, expected answers and mock model outputs. Exports include a SHA-256 digest of the parsed dataset. Different fixture revisions cannot be compared.
+Run both policies on the four-task support dataset with `go run . run -dataset support-v1`. The default remains `sample-v1`. To use a file, pass its path, for example `go run . run -dataset datasets/support-v1.json category-v1`. Flags precede policy names. Copy a supplied JSON file to create another dataset. Give it a name and positive version, unique task IDs, lookup or reasoning categories, and nonempty prompts and expected answers. The mock provider also requires both `premium` and `economy` fixture outputs on every task. For OpenAI runs and experiments, the following is a complete dataset file.
+
+```json
+{"name":"support-labels","version":1,"tasks":[
+  {"id":"S01","category":"lookup","prompt":"Classify this ticket as billing or access: I was charged twice. Return only the label.","expected":"billing"}
+]}
+```
+
+Exports include a SHA-256 digest of the parsed dataset. Different fixture revisions cannot be compared.
 
 To exercise cancellation, run `go run . run -dataset support-v1 -task-delay 2s fixed-v1` and press Ctrl-C after two tasks. Refresh the dashboard and open the incomplete run to inspect its saved results. Each task commits independently. The run stays incomplete until finalization, including after a process crash. Rerunning the command creates a new trial. Startup still creates its initial demo pair atomically.
 

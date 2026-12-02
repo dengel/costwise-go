@@ -40,11 +40,11 @@ func experimentCommand(ctx context.Context, db *sql.DB, args []string) error {
 	if f.NArg() != 0 || strings.TrimSpace(*name) == "" || *trials < 1 || !validPolicy(*base) || !validPolicy(*candidate) {
 		return errors.New("provide -name, a positive -trials count and valid policies")
 	}
-	d, err := loadDataset(*dataset)
+	e, err := loadEngine(*config)
 	if err != nil {
 		return err
 	}
-	e, err := loadEngine(*config)
+	d, err := loadDataset(*dataset, e.config.Provider)
 	if err != nil {
 		return err
 	}

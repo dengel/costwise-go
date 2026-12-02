@@ -109,11 +109,11 @@ func seedDemo(ctx context.Context, db *sql.DB) error {
 		return err
 	}
 	if n > 0 {
-		d, err := loadDataset("sample-v1")
+		e, err := loadEngine("")
 		if err != nil {
 			return err
 		}
-		e, err := loadEngine("")
+		d, err := loadDataset("sample-v1", e.config.Provider)
 		if err != nil {
 			return err
 		}

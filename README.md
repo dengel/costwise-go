@@ -2,11 +2,22 @@
 
 **What does a cheaper model get wrong?** Costwise runs two routing policies on the same tasks, measures the difference in execution cost, and shows which answers changed. It runs locally with Go and SQLite. The built-in demo needs no API key.
 
-On the six-task simulated dataset, sending lookup questions to the economy model cuts estimated execution cost by **53.3%**. Five answers still pass. The sixth is potassium: the premium model answers `K`, the economy model answers `P`, and the dashboard links that regression to the routing decision.
+## Live pilot: support ticket routing
 
-![Costwise comparing two simulated runs: estimated savings of $0.000294, six baseline passes, five candidate passes, and one regression on T03.](docs/images/run-comparison.jpg)
+**Routing cut estimated execution cost by 33.3% in one paired trial.** Both policies classified all 20 synthetic support tickets correctly. The baseline sent every ticket to GPT-5.4 mini. The candidate sent the 10 direct lookups to GPT-5.4 nano and kept the 10 ticket histories on mini.
 
-## Try the demo
+| Policy | Correct labels | Estimated execution cost |
+|---|---:|---:|
+| Mini on every ticket | 20/20 | $0.001189 |
+| Nano for lookups, mini for histories | 20/20 | $0.000793 |
+
+All 40 live requests returned token usage. Each policy used 1,102 input tokens and 80 output tokens, so model choice accounted for the savings. Costwise estimated each run’s cost from those counts and the configured prices. Neither policy needed a fallback. The accuracy result applies to this set of tickets. [Pilot dataset](benchmarks/support-pilot-v1.json) · [Benchmark report](https://github.com/dengel/costwise-go/blob/5b3bcc8/benchmarks/support-pilot-results.md)
+
+![Live Costwise dashboard showing $0.000396 estimated savings, 20 of 20 passes for each policy, and zero regressions.](docs/images/live-support-pilot.jpg)
+
+## Try the offline demo
+
+A fresh install opens a six-task simulated comparison. Category routing saves 53.3% in this fixture and introduces one regression: the economy model answers `P` for potassium, while the baseline correctly answers `K`. [View the simulated dashboard](docs/images/run-comparison.jpg).
 
 From the repository root with Docker Compose v2 installed, run `docker compose up --build`. Open [the dashboard](http://127.0.0.1:8080). To use a different local port, run `COSTWISE_PORT=8085 docker compose up --build`. The named volume retains runs and experiments when containers are recreated. From another terminal, run `docker compose exec costwise costwise experiment -name "Lookup routing" -trials 3`.
 

@@ -1,0 +1,126 @@
+{
+  "name": "support-pilot",
+  "version": 1,
+  "tasks": [
+    {
+      "id": "SP01",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: We paid once but the same order appears twice on our invoice.",
+      "expected": "billing"
+    },
+    {
+      "id": "SP02",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: I lost my authenticator and cannot sign in.",
+      "expected": "access"
+    },
+    {
+      "id": "SP03",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The parcel tracking number has shown no movement for a week.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SP04",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The app crashes every time I export a PDF.",
+      "expected": "technical"
+    },
+    {
+      "id": "SP05",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Please issue a tax receipt for last month.",
+      "expected": "billing"
+    },
+    {
+      "id": "SP06",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Please restore my locked administrator account.",
+      "expected": "access"
+    },
+    {
+      "id": "SP07",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Can you change the shipping address before dispatch?",
+      "expected": "delivery"
+    },
+    {
+      "id": "SP08",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The CSV importer silently drops the last column.",
+      "expected": "technical"
+    },
+    {
+      "id": "SP09",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Our renewal used the monthly rate despite an annual contract.",
+      "expected": "billing"
+    },
+    {
+      "id": "SP10",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The box arrived with only two of the three items ordered.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SP11",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Yesterday: invoice failed to download. Today: invoice received by email; my only remaining issue is that password reset links expire immediately.",
+      "expected": "access"
+    },
+    {
+      "id": "SP12",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: First message: package late. Update: it arrived this morning, but the overnight surcharge was applied twice.",
+      "expected": "billing"
+    },
+    {
+      "id": "SP13",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: First message: unable to log in. Update: login restored; exporting from the dashboard now produces a blank file on two devices.",
+      "expected": "technical"
+    },
+    {
+      "id": "SP14",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Yesterday: card authorization declined. Today: payment cleared; courier delivered my order to a different building.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SP15",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Earlier: suspected a duplicate shipment. Warehouse confirms one box and correct contents. My statement still shows two settled payments.",
+      "expected": "billing"
+    },
+    {
+      "id": "SP16",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Earlier: asked to change account permissions. Admin granted access and I can open reports. Their charts render as empty rectangles.",
+      "expected": "technical"
+    },
+    {
+      "id": "SP17",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Earlier: the app froze. Reinstallation fixed the freeze. My invitation is now tied to the wrong organization and I cannot enter our workspace.",
+      "expected": "access"
+    },
+    {
+      "id": "SP18",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Earlier: refund requested for missing goods. I withdrew the refund request; please redirect the parcel to the pickup point.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SP19",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Earlier: billing portal denied access. Access was restored; the invoice totals are correct but printing the page consistently freezes the browser.",
+      "expected": "technical"
+    },
+    {
+      "id": "SP20",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Earlier: wrong item received. Replacement arrived and is correct. Please help me recover the account linked to my old phone.",
+      "expected": "access"
+    }
+  ]
+}

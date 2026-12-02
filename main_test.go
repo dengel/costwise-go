@@ -21,7 +21,7 @@ func testEngine(t *testing.T) engine {
 	return e
 }
 func TestComparison(t *testing.T) {
-	d, err := loadDataset("sample-v1")
+	d, err := loadDataset("sample-v1", "mock")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -115,7 +115,7 @@ func TestInterruptedEvaluation(t *testing.T) {
 	if err := seedDemo(ctx, db); err != nil {
 		t.Fatal(err)
 	}
-	d, err := loadDataset("support-v1")
+	d, err := loadDataset("support-v1", "mock")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -155,11 +155,11 @@ func (w *cancelAfterTask) ExecContext(ctx context.Context, query string, args ..
 	return result, err
 }
 func TestDatasetRevisions(t *testing.T) {
-	d, err := loadDataset("datasets/support-v1.json")
+	d, err := loadDataset("datasets/support-v1.json", "mock")
 	if err != nil {
 		t.Fatal(err)
 	}
-	builtin, err := loadDataset("support-v1")
+	builtin, err := loadDataset("support-v1", "mock")
 	if err != nil || d.Hash != builtin.Hash {
 		t.Fatal("fixture hash mismatch", err)
 	}
@@ -176,13 +176,34 @@ func TestDatasetRevisions(t *testing.T) {
 	}
 	d.Tasks[0].Economy = "changed"
 	write()
-	changed, err := loadDataset(path)
+	changed, err := loadDataset(path, "mock")
 	if err != nil || changed.Hash == builtin.Hash {
 		t.Fatal("undetected revision", err)
 	}
 	d.Tasks[1].ID = d.Tasks[0].ID
 	write()
-	if _, err := loadDataset(path); err == nil {
+	if _, err := loadDataset(path, "mock"); err == nil {
 		t.Fatal("accepted duplicate task")
+	}
+}
+
+func TestProviderDatasetRequirements(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "live.json")
+	err := os.WriteFile(path, []byte(`{"name":"support","version":1,"tasks":[{"id":"S01","category":"lookup","prompt":"Label duplicate charge","expected":"billing"}]}`), 0600)
+	if err != nil {
+		t.Fatal(err)
+	}
+	d, err := loadDataset(path, "openai")
+	if err != nil || len(d.Tasks) != 1 || d.Tasks[0].Expected != "billing" {
+		t.Fatalf("live dataset: %+v, %v", d, err)
+	}
+	if _, err := loadDataset(path, "mock"); err == nil || !strings.Contains(err.Error(), "S01") {
+		t.Fatalf("missing mock answers: %v", err)
+	}
+	for _, provider := range []string{"mock", "openai"} {
+		d, err := loadDataset("sample-v1", provider)
+		if err != nil || d.Hash != "1c09326e28bcf9d82e0c480eaabe20801c856092929d72ebeeafea006337ae24" {
+			t.Fatalf("historical revision: %s, %v", d.Hash, err)
+		}
 	}
 }

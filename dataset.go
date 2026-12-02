@@ -26,7 +26,7 @@ type Dataset struct {
 }
 
 func (d Dataset) label() string { return fmt.Sprintf("%s-v%d", d.Name, d.Version) }
-func loadDataset(source string) (Dataset, error) {
+func loadDataset(source, provider string) (Dataset, error) {
 	var raw []byte
 	var err error
 	switch source {
@@ -52,8 +52,11 @@ func loadDataset(source string) (Dataset, error) {
 	}
 	seen := map[string]bool{}
 	for _, t := range d.Tasks {
-		if strings.TrimSpace(t.ID) == "" || seen[t.ID] || t.Prompt == "" || t.Expected == "" || t.Economy == "" || t.Premium == "" || (t.Category != "lookup" && t.Category != "reasoning") {
+		if strings.TrimSpace(t.ID) == "" || seen[t.ID] || t.Prompt == "" || t.Expected == "" || (t.Category != "lookup" && t.Category != "reasoning") {
 			return d, fmt.Errorf("invalid or duplicate task %q", t.ID)
+		}
+		if provider == "mock" && (t.Premium == "" || t.Economy == "") {
+			return d, fmt.Errorf("task %q requires both premium and economy outputs for the mock provider", t.ID)
 		}
 		seen[t.ID] = true
 	}

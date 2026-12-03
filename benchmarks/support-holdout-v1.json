@@ -1,0 +1,246 @@
+{
+  "name": "support-holdout",
+  "version": 1,
+  "tasks": [
+    {
+      "id": "SH01",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Please hold the poster tube at the depot until Friday.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SH02",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The weekly report downloads as a zero-byte file even when the preview has rows.",
+      "expected": "technical"
+    },
+    {
+      "id": "SH03",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Our nonprofit exemption was approved before renewal. Can you reimburse the tax on yesterday's charge?",
+      "expected": "billing"
+    },
+    {
+      "id": "SH04",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Our only workspace owner left. We need ownership transferred to the current team lead.",
+      "expected": "access"
+    },
+    {
+      "id": "SH05",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The mobile app shows Tuesday's appointments one day early.",
+      "expected": "technical"
+    },
+    {
+      "id": "SH06",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Please move the unused credit from our closed subscription to our current invoice.",
+      "expected": "billing"
+    },
+    {
+      "id": "SH07",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The insulated carton reached our lab, but the separately listed temperature probe was missing.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SH08",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: I still have my password, but the recovery email goes to a domain we no longer own.",
+      "expected": "access"
+    },
+    {
+      "id": "SH09",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Please explain the extra seat fee on the March statement.",
+      "expected": "billing"
+    },
+    {
+      "id": "SH10",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Typing an accented character into the search box clears all of my filters.",
+      "expected": "technical"
+    },
+    {
+      "id": "SH11",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Customer: I need to invite a teammate before renewal. Agent: I corrected the seat count on the invoice. Customer: The amount looks right now. The invite still says only an owner can send it; please give me that role.",
+      "expected": "access"
+    },
+    {
+      "id": "SH12",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Note added at 16:00: Please trace crate B; only A made it to the loading bay. Earlier note, pasted for reference: the PDF manifest would not open. Warehouse confirms it printed successfully at noon.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SH13",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: My bank shows a second settled payment. Your agent thought there were two boxes because there are two tracking emails. Both emails point to the same parcel, which I have here. Please reverse the extra payment.",
+      "expected": "billing"
+    },
+    {
+      "id": "SH14",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Yesterday's handoff says to reset my password if the editor won't save. I signed in from a fresh browser and edited a new draft; saving silently removes the last paragraph. Reset completed and login tested.",
+      "expected": "technical"
+    },
+    {
+      "id": "SH15",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Buyer: Let me know when the replacement will arrive. Agent: Do you still need a credit for the original? Buyer: Accounts already posted that credit. We have a site crew waiting for the replacement.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SH16",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Current request: revoke the former contractor's sessions. The attachment mentions an overdue balance; that statement is from the departed contractor's own account and is included only to identify them.",
+      "expected": "access"
+    },
+    {
+      "id": "SH17",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Monday: the bank marked a second payment pending. Tuesday: I authorized waiting for settlement. Wednesday: both payments cleared. The courier's duplicate tracking alert was withdrawn on Tuesday.",
+      "expected": "billing"
+    },
+    {
+      "id": "SH18",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Agent: Was the grey download button caused by the viewer role? Owner: I promoted Pat and verified the permission. Pat: The button works now, but every downloaded archive fails its checksum. Please investigate that.",
+      "expected": "technical"
+    },
+    {
+      "id": "SH19",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Replacement device received. The setup guide says restore from backup; the backup is fine. Approval prompts still go to the device I returned, so I cannot complete sign-in on the replacement.",
+      "expected": "access"
+    },
+    {
+      "id": "SH20",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Forwarded subject: wrong amount refunded. My actual request is to intercept the outbound parcel before it goes to the old lab. Finance confirmed the correction yesterday; the forwarded subject is stale.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SH21",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: I thought the missing table was a permissions issue. The owner sees the same blank table, and exporting it gives both of us the expected rows. We need the table to render on screen.",
+      "expected": "technical"
+    },
+    {
+      "id": "SH22",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: We received the rush shipment and the tracking page has been repaired. Please apply the agreed freight discount to invoice 440. The carrier only needs a call if the cartons are late, and they are all here.",
+      "expected": "billing"
+    },
+    {
+      "id": "SH23",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Support offered either a refund or a replacement. I chose replacement. A refund draft still shows in the thread; I never accepted it. The replacement label was created a week ago with no pickup scan.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SH24",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Two messages crossed. The admin's 'fixed' was about the card on file. My outstanding request is to remove my old employer's single sign-on requirement from my personal workspace. The card now validates.",
+      "expected": "access"
+    },
+    {
+      "id": "SH25",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Agent: The attachments are hidden when a user lacks permission. Customer: I can open the originals. It is only the thumbnail generator that rotates portrait images sideways. Please fix the previews; sharing is correct.",
+      "expected": "technical"
+    },
+    {
+      "id": "SH26",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Shipment marked returned, then delivered. We found it at reception and are keeping it. The return fee still appears on the posted statement despite cancellation of the return.",
+      "expected": "billing"
+    },
+    {
+      "id": "SH27",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The payment link originally expired and the seller issued another. Both sides now confirm payment. Please find where the courier left the box; the delivery photo shows a different building.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SH28",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Sunday note: resend the welcome package. Monday correction: by 'package' I meant the invitation to the private project. I already have the hardware; I still cannot join the project.",
+      "expected": "access"
+    },
+    {
+      "id": "SH29",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: I'm signed in and checkout charged exactly once. After that, the success screen keeps refreshing until the browser crashes. The attached bank screenshot is to show the time it started.",
+      "expected": "technical"
+    },
+    {
+      "id": "SH30",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Please send the missing left bracket. We thought the kit assembly instructions were wrong, but counted the pieces with an agent. The printed and online instructions agree. The box has two right brackets.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SH31",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Account review: a worker lost dashboard access after we removed their seat. That removal was intentional. The seat was still billed for the next full month; we are disputing that line only.",
+      "expected": "billing"
+    },
+    {
+      "id": "SH32",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Customer: restore the finance team's permission to view receipts. Agent: are the totals wrong too? Customer: no, the amounts in the mailed copies match. We need the team to be able to open them.",
+      "expected": "access"
+    },
+    {
+      "id": "SH33",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Latest test: camera upload completes but replaces the image with a black square. The earlier ticket about a replacement camera was closed after three other working cameras reproduced the same app behavior.",
+      "expected": "technical"
+    },
+    {
+      "id": "SH34",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The warehouse asks whether it can close this case because payment cleared. The purchase was for two sites; site A signed for its carton. Site B still needs its carton traced. Both invoices are correct.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SH35",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Dispatch offered a new parcel when I reported a damaged carton. I declined and kept the goods in exchange for a partial credit. The agreed credit has never appeared. The carton needed no further action.",
+      "expected": "billing"
+    },
+    {
+      "id": "SH36",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Today's note: enable approval rights for the new shift supervisor. Yesterday the approval page timed out for everyone, but monitoring and my own test confirm it works now. The supervisor still has a read-only role.",
+      "expected": "access"
+    },
+    {
+      "id": "SH37",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Invoice correction confirmed and the packing slip now lists the right street. The truck is already en route with the old address on its label. Please contact dispatch before the stop.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SH38",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Two customers have the same display name. Our staff can open both records, but searching either customer number opens the first record every time. The owner has already confirmed both staff permissions.",
+      "expected": "technical"
+    },
+    {
+      "id": "SH39",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: I asked last week for a warranty replacement and got it. The replacement serial is still registered to the previous owner. Support says only that owner can grant control; please transfer it to my account.",
+      "expected": "access"
+    },
+    {
+      "id": "SH40",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The delivery team waived storage fees after their scheduling error. I accepted the new date and the pallet arrived. The waiver is missing from our final invoice; please correct the balance.",
+      "expected": "billing"
+    }
+  ]
+}

@@ -47,6 +47,10 @@ func (e engine) scoreTask(ctx context.Context, r Run, t Task) Result {
 	if t.Category == "reasoning" || len(strings.Fields(t.Prompt)) > 40 {
 		v.Complexity = "high"
 	}
+	if r.Policy == "fixed-economy-v1" {
+		v.SelectedTier = "economy"
+		v.Reason = "Fixed economy policy selects economy for every task."
+	}
 	if r.Policy == "category-v1" {
 		if t.Category == "lookup" {
 			v.SelectedTier = "economy"
@@ -87,7 +91,7 @@ func (e engine) scoreTask(ctx context.Context, r Run, t Task) Result {
 			v.Passed = v.Output == t.Expected
 			break
 		}
-		if tier != "economy" || !response.retry || ctx.Err() != nil || spec.Model == e.config.Tiers["premium"].Model {
+		if r.Policy == "fixed-economy-v1" || tier != "economy" || !response.retry || ctx.Err() != nil || spec.Model == e.config.Tiers["premium"].Model {
 			break
 		}
 		tier = "premium"

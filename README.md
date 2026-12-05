@@ -100,6 +100,20 @@ Open the dashboard and select a baseline and candidate. **Task results** reports
 
 The six-task sample places fixed and category routing on the frontier at 92 and 43 micro-USD per task respectively. T03 explains the one-task difference. Repeated executions remain separate observations. History currently reads full snapshots into memory; indexed summaries and pagination are outstanding for larger histories. Phase 5 introduces experiment management, repeated trials and regression tracking.
 
+## Compare three routing policies
+
+From the repository root run `go run . study` for a six-task offline comparison. It saves three runs in SQLite, prints each policy’s score and estimated cost, and lists each task whose output changed. The fixed economy policy uses economy throughout, including on provider errors. Category routing keeps its usual premium fallback.
+
+The report also replays the category rule on the two fixed-model output sets. It compares that result with the exact expected score of assigning the same number of premium calls uniformly at random. The replay uses the saved outputs, so its score can differ from the separately executed category run. Provider errors or fallbacks suppress the replay.
+
+To run the frozen historical holdout against the live provider, set `OPENAI_API_KEY` and run:
+
+```sh
+go run . study -config configs/support-study-v1.json -dataset benchmarks/support-holdout-v1.json
+```
+
+The configuration pins both study model snapshots, standard service tier (`default`), a 128-token completion cap and the historical price schedule. Each saved run includes the request settings. The 40-ticket example makes 120 primary requests and can incur charges. Existing configurations may omit the optional `request` object to use provider defaults.
+
 ## Named experiments
 
 Run a matched baseline and candidate three times, then open **Experiments** in the dashboard to revisit the results.

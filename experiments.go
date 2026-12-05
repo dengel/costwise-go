@@ -25,7 +25,9 @@ type experiment struct {
 	Trials, Tasks                                                   int
 }
 
-func validPolicy(p string) bool { return p == "fixed-v1" || p == "category-v1" || p == "complexity-v1" }
+func validPolicy(p string) bool {
+	return p == "fixed-v1" || p == "fixed-economy-v1" || p == "category-v1" || p == "complexity-v1"
+}
 func experimentCommand(ctx context.Context, db *sql.DB, args []string) error {
 	f := flag.NewFlagSet("experiment", flag.ContinueOnError)
 	name := f.String("name", "", "experiment name")

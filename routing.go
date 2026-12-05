@@ -22,7 +22,12 @@ type Tier struct {
 	Model                 string
 	Input, Cached, Output *int64
 }
+type requestSettings struct {
+	MaxCompletionTokens int    `json:"max_completion_tokens,omitempty"`
+	ServiceTier         string `json:"service_tier,omitempty"`
+}
 type Config struct {
+	Request           requestSettings `json:"request,omitzero"`
 	Version, Provider string
 	Tiers             map[string]Tier
 }
@@ -69,6 +74,14 @@ func loadEngine(path string) (engine, error) {
 			}
 		}
 	}
+	if c.Request.MaxCompletionTokens < 0 {
+		return engine{}, errors.New("negative completion token cap")
+	}
+	switch c.Request.ServiceTier {
+	case "", "default", "auto", "flex", "priority":
+	default:
+		return engine{}, errors.New("unknown service tier")
+	}
 	switch c.Provider {
 	case "mock":
 		return engine{c, mockProvider{}}, nil
@@ -77,7 +90,7 @@ func loadEngine(path string) (engine, error) {
 		if key == "" {
 			return engine{}, errors.New("OPENAI_API_KEY required for openai configuration")
 		}
-		return engine{c, openAI{&http.Client{Timeout: 60 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}, "https://api.openai.com/v1/chat/completions", key}}, nil
+		return engine{c, openAI{&http.Client{Timeout: 60 * time.Second, CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}, "https://api.openai.com/v1/chat/completions", key, c.Request}}, nil
 	default:
 		return engine{}, fmt.Errorf("unknown provider %q", c.Provider)
 	}
@@ -105,10 +118,18 @@ func (mockProvider) invoke(_ context.Context, tier, model string, t Task) reply 
 type openAI struct {
 	client   *http.Client
 	url, key string
+	settings requestSettings
 }
 
 func (p openAI) invoke(ctx context.Context, _ string, model string, t Task) reply {
-	body, _ := json.Marshal(map[string]any{"model": model, "messages": []map[string]string{{"role": "system", "content": "Return only the requested answer."}, {"role": "user", "content": t.Prompt}}})
+	payload := map[string]any{"model": model, "messages": []map[string]string{{"role": "system", "content": "Return only the requested answer."}, {"role": "user", "content": t.Prompt}}}
+	if p.settings.MaxCompletionTokens > 0 {
+		payload["max_completion_tokens"] = p.settings.MaxCompletionTokens
+	}
+	if p.settings.ServiceTier != "" {
+		payload["service_tier"] = p.settings.ServiceTier
+	}
+	body, _ := json.Marshal(payload)
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, p.url, bytes.NewReader(body))
 	if err != nil {
 		return reply{problem: "invalid provider request"}

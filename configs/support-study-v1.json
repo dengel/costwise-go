@@ -1,0 +1,9 @@
+{
+  "version": "support-study-2026-12-01",
+  "provider": "openai",
+  "request": {"max_completion_tokens": 128, "service_tier": "default"},
+  "tiers": {
+    "economy": {"model": "gpt-5.4-nano-2026-03-17", "input": 200, "cached": 20, "output": 1250},
+    "premium": {"model": "gpt-5.4-mini-2026-03-17", "input": 750, "cached": 75, "output": 4500}
+  }
+}

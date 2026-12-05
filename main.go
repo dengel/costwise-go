@@ -164,6 +164,9 @@ func execute(ctx context.Context, args []string) error {
 		return e
 	}
 	defer db.Close()
+	if len(args) > 0 && args[0] == "study" {
+		return studyCommand(ctx, db, args[1:], os.Stdout)
+	}
 	if len(args) > 0 && args[0] == "experiment" {
 		return experimentCommand(ctx, db, args[1:])
 	}
@@ -197,7 +200,7 @@ func execute(ctx context.Context, args []string) error {
 		return e
 	}
 	if len(args) > 0 {
-		return errors.New("usage: costwise [run [fixed-v1|category-v1 ...]]")
+		return errors.New("usage: costwise [run|experiment|study]")
 	}
 	if e = seedDemo(ctx, db); e != nil {
 		return e

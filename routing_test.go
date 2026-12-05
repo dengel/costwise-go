@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -15,6 +16,10 @@ func TestOpenAIRouting(t *testing.T) {
 			requests := 0
 			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				requests++
+				var payload map[string]any
+				if err := json.NewDecoder(r.Body).Decode(&payload); err != nil || payload["max_completion_tokens"] != float64(128) || payload["service_tier"] != "default" {
+					t.Error("missing study request settings", payload, err)
+				}
 				if r.Header.Get("Authorization") != "Bearer test" {
 					t.Error("missing authorization")
 				}
@@ -27,7 +32,7 @@ func TestOpenAIRouting(t *testing.T) {
 			defer server.Close()
 			e := testEngine(t)
 			e.config.Provider = "openai"
-			e.call = openAI{server.Client(), server.URL, "test"}
+			e.call = openAI{server.Client(), server.URL, "test", requestSettings{128, "default"}}
 			premium := e.config.Tiers["premium"]
 			cached := int64(1000)
 			premium.Cached = &cached

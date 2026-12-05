@@ -1,0 +1,659 @@
+{
+  "ID": 3,
+  "Dataset": "support-fresh-v1",
+  "Scorer": "exact-match-v1",
+  "Policy": "fixed-v1",
+  "Mode": "live",
+  "Created": "2026-12-05T18:49:49.113585Z",
+  "DatasetHash": "77029af4104407cd648af5761ca15b2a9bbc7770542b150da9fd4c4cf949469c",
+  "Status": "completed",
+  "Planned": 24,
+  "Configuration": {
+    "request": {
+      "max_completion_tokens": 128,
+      "service_tier": "default"
+    },
+    "Version": "support-study-2026-12-01",
+    "Provider": "openai",
+    "Tiers": {
+      "economy": {
+        "Model": "gpt-5.4-nano-2026-03-17",
+        "Input": 200,
+        "Cached": 20,
+        "Output": 1250
+      },
+      "premium": {
+        "Model": "gpt-5.4-mini-2026-03-17",
+        "Input": 750,
+        "Cached": 75,
+        "Output": 4500
+      }
+    }
+  },
+  "Results": [
+    {
+      "ID": "SF01",
+      "Category": "lookup",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Can you send a single tax invoice covering the three seats we bought this morning?",
+      "Expected": "billing",
+      "Output": "billing",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "low",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 54,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 59,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 505881625
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF02",
+      "Category": "lookup",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Our auditor needs read-only entry to the quarterly archive for two weeks.",
+      "Expected": "access",
+      "Output": "access",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "low",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 52,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 57,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 480036167
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF03",
+      "Category": "lookup",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The courier needs the freight elevator code before they bring the replacement cabinet upstairs.",
+      "Expected": "delivery",
+      "Output": "delivery",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "low",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 53,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 58,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 540372625
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF04",
+      "Category": "lookup",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: When I sort the ledger by date, entries from January appear after March.",
+      "Expected": "technical",
+      "Output": "technical",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "low",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 53,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 58,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 506448584
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF05",
+      "Category": "lookup",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The kiosk prints a blank badge whenever a visitor's surname contains an apostrophe.",
+      "Expected": "technical",
+      "Output": "technical",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "low",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 54,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 59,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 446905541
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF06",
+      "Category": "lookup",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Please split the cartons on our dispatch into two pickups on different days.",
+      "Expected": "delivery",
+      "Output": "delivery",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "low",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 52,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 57,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 580252042
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF07",
+      "Category": "lookup",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The invitation for the new analyst went to her previous email address. Can you reissue it?",
+      "Expected": "access",
+      "Output": "access",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "low",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 57,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 61,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 448379750
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF08",
+      "Category": "lookup",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Why did the educational discount apply to only one line of the renewal?",
+      "Expected": "billing",
+      "Output": "billing",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "low",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 52,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 57,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 618241292
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF09",
+      "Category": "lookup",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The packing slip lists a calibration wand but the sealed crate contained only the stand.",
+      "Expected": "delivery",
+      "Output": "delivery",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "low",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 54,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 59,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 457889291
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF10",
+      "Category": "lookup",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The preview plays stereo audio correctly, but the exported file has a silent right channel.",
+      "Expected": "technical",
+      "Output": "technical",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "low",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 55,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 59,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 606983458
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF11",
+      "Category": "lookup",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: We paid the annual invoice by wire. Please apply the balance to that invoice.",
+      "Expected": "billing",
+      "Output": "billing",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "low",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 54,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 59,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 486470750
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF12",
+      "Category": "lookup",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: My hardware key was destroyed. How can I enroll a replacement for signing in?",
+      "Expected": "access",
+      "Output": "access",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "low",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 54,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 59,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 634638334
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF13",
+      "Category": "reasoning",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Operations restored my dashboard rights. I can now open every chart. Two charts still plot December readings under November after a reload.",
+      "Expected": "technical",
+      "Output": "technical",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "high",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 63,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 65,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 1029326959
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF14",
+      "Category": "reasoning",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The technician replaced the sensor yesterday and the readings look right. Please reverse the callout fee because the replacement was under warranty.",
+      "Expected": "billing",
+      "Output": "billing",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "high",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 63,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 65,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 599727500
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF15",
+      "Category": "reasoning",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Please hand ownership of our catalog to Priya. The warehouse mentioned that her scanner shipment is late, but she is borrowing one and can work today.",
+      "Expected": "access",
+      "Output": "access",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "high",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 68,
+          "OutputTokens": 10,
+          "EstimatedMicroUSD": 96,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 717748709
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF16",
+      "Category": "reasoning",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Accounting removed the duplicate charge as promised. There should still be two separate boxes. Which depot has the second one?",
+      "Expected": "delivery",
+      "Output": "delivery",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "high",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 61,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 64,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 611109000
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF17",
+      "Category": "reasoning",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The app opens and the device syncs fine. Support asked me to confirm both after the update. I still need permission to approve a timesheet.",
+      "Expected": "access",
+      "Output": "access",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "high",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 68,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 69,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 612739000
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF18",
+      "Category": "reasoning",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: I had asked for a new access link because the old one seemed broken. Both links log me in successfully. Uploading a second file overwrites the first.",
+      "Expected": "technical",
+      "Output": "technical",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "high",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 70,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 71,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 611448000
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF19",
+      "Category": "reasoning",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Please intercept the pallet going to the closed branch. The credit memo mentioned in our previous exchange has already been issued.",
+      "Expected": "delivery",
+      "Output": "delivery",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "high",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 61,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 64,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 626382375
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF20",
+      "Category": "reasoning",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: I initially blamed the late courier. Receiving has confirmed that every item arrived before cutoff. Please remove the late receipt surcharge from our statement.",
+      "Expected": "billing",
+      "Output": "billing",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "high",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 65,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 67,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 798596959
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF21",
+      "Category": "reasoning",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Please explain why this quarter shows a second license charge. Our admin also asked about adding a seat, then withdrew that request.",
+      "Expected": "billing",
+      "Output": "billing",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "high",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 63,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 65,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 612284334
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF22",
+      "Category": "reasoning",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The portal used to reject the dock address. That was fixed and the label now looks correct. The driver left the crate at the old dock anyway.",
+      "Expected": "delivery",
+      "Output": "delivery",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "high",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 68,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 69,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 559263750
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF23",
+      "Category": "reasoning",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Payroll approved the adjustment and the balance is right on screen. The PDF generator repeats the final page whenever the statement runs past ten pages.",
+      "Expected": "technical",
+      "Output": "technical",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "high",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 65,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 67,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 961792916
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    },
+    {
+      "ID": "SF24",
+      "Category": "reasoning",
+      "Prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Can you revoke the contractor's warehouse login today? Dispatch already canceled tomorrow's pickup, which was the other request in my first message.",
+      "Expected": "access",
+      "Output": "access",
+      "Reason": "Fixed policy selects premium for every task.",
+      "SelectedTier": "premium",
+      "Complexity": "high",
+      "Passed": true,
+      "Attempts": [
+        {
+          "Model": "gpt-5.4-mini-2026-03-17",
+          "Tier": "premium",
+          "ReportedModel": "gpt-5.4-mini-2026-03-17",
+          "InputTokens": 65,
+          "OutputTokens": 4,
+          "EstimatedMicroUSD": 67,
+          "UsageSource": "provider",
+          "LocalExecutionNS": 827984667
+        }
+      ],
+      "MetricScores": {
+        "exact-match-v1": 1
+      }
+    }
+  ]
+}

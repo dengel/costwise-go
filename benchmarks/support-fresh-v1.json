@@ -1,0 +1,150 @@
+{
+  "name": "support-fresh",
+  "version": 1,
+  "tasks": [
+    {
+      "id": "SF01",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Can you send a single tax invoice covering the three seats we bought this morning?",
+      "expected": "billing"
+    },
+    {
+      "id": "SF02",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Our auditor needs read-only entry to the quarterly archive for two weeks.",
+      "expected": "access"
+    },
+    {
+      "id": "SF03",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The courier needs the freight elevator code before they bring the replacement cabinet upstairs.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SF04",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: When I sort the ledger by date, entries from January appear after March.",
+      "expected": "technical"
+    },
+    {
+      "id": "SF05",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The kiosk prints a blank badge whenever a visitor's surname contains an apostrophe.",
+      "expected": "technical"
+    },
+    {
+      "id": "SF06",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Please split the cartons on our dispatch into two pickups on different days.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SF07",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The invitation for the new analyst went to her previous email address. Can you reissue it?",
+      "expected": "access"
+    },
+    {
+      "id": "SF08",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Why did the educational discount apply to only one line of the renewal?",
+      "expected": "billing"
+    },
+    {
+      "id": "SF09",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The packing slip lists a calibration wand but the sealed crate contained only the stand.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SF10",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The preview plays stereo audio correctly, but the exported file has a silent right channel.",
+      "expected": "technical"
+    },
+    {
+      "id": "SF11",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: We paid the annual invoice by wire. Please apply the balance to that invoice.",
+      "expected": "billing"
+    },
+    {
+      "id": "SF12",
+      "category": "lookup",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: My hardware key was destroyed. How can I enroll a replacement for signing in?",
+      "expected": "access"
+    },
+    {
+      "id": "SF13",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Operations restored my dashboard rights. I can now open every chart. Two charts still plot December readings under November after a reload.",
+      "expected": "technical"
+    },
+    {
+      "id": "SF14",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The technician replaced the sensor yesterday and the readings look right. Please reverse the callout fee because the replacement was under warranty.",
+      "expected": "billing"
+    },
+    {
+      "id": "SF15",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Please hand ownership of our catalog to Priya. The warehouse mentioned that her scanner shipment is late, but she is borrowing one and can work today.",
+      "expected": "access"
+    },
+    {
+      "id": "SF16",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Accounting removed the duplicate charge as promised. There should still be two separate boxes. Which depot has the second one?",
+      "expected": "delivery"
+    },
+    {
+      "id": "SF17",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The app opens and the device syncs fine. Support asked me to confirm both after the update. I still need permission to approve a timesheet.",
+      "expected": "access"
+    },
+    {
+      "id": "SF18",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: I had asked for a new access link because the old one seemed broken. Both links log me in successfully. Uploading a second file overwrites the first.",
+      "expected": "technical"
+    },
+    {
+      "id": "SF19",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Please intercept the pallet going to the closed branch. The credit memo mentioned in our previous exchange has already been issued.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SF20",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: I initially blamed the late courier. Receiving has confirmed that every item arrived before cutoff. Please remove the late receipt surcharge from our statement.",
+      "expected": "billing"
+    },
+    {
+      "id": "SF21",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Please explain why this quarter shows a second license charge. Our admin also asked about adding a seat, then withdrew that request.",
+      "expected": "billing"
+    },
+    {
+      "id": "SF22",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: The portal used to reject the dock address. That was fixed and the label now looks correct. The driver left the crate at the old dock anyway.",
+      "expected": "delivery"
+    },
+    {
+      "id": "SF23",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Payroll approved the adjustment and the balance is right on screen. The PDF generator repeats the final page whenever the statement runs past ten pages.",
+      "expected": "technical"
+    },
+    {
+      "id": "SF24",
+      "category": "reasoning",
+      "prompt": "Route the currently unresolved issue. Return exactly one label: billing, access, delivery, or technical. Ticket: Can you revoke the contractor's warehouse login today? Dispatch already canceled tomorrow's pickup, which was the other request in my first message.",
+      "expected": "access"
+    }
+  ]
+}

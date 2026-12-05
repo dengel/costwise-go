@@ -2,18 +2,17 @@
 
 **What does a cheaper model get wrong?** Costwise runs two routing policies on the same tasks, measures the difference in execution cost, and shows which answers changed. It runs locally with Go and SQLite. The built-in demo needs no API key.
 
-## Live pilot: support ticket routing
-
-**Routing cut estimated execution cost by 33.3% in one paired trial.** Both policies classified all 20 synthetic support tickets correctly. The baseline sent every ticket to GPT-5.4 mini. The candidate sent the 10 direct lookups to GPT-5.4 nano and kept the 10 ticket histories on mini.
+## What routing bought on 40 held-out support tickets
 
 | Policy | Correct labels | Estimated execution cost |
 |---|---:|---:|
-| Mini on every ticket | 20/20 | $0.001189 |
-| Nano for lookups, mini for histories | 20/20 | $0.000793 |
+| Nano on every ticket | 36/40 | $0.000766 |
+| Nano for lookups, mini for histories | 39/40 | $0.002420 |
+| Mini on every ticket | 40/40 | $0.002842 |
 
-All 40 live requests returned token usage. Each policy used 1,102 input tokens and 80 output tokens, so model choice accounted for the savings. Costwise estimated each run’s cost from those counts and the configured prices. Neither policy needed a fallback. The accuracy result applies to this set of tickets. [Pilot dataset](benchmarks/support-pilot-v1.json) · [Benchmark report](https://github.com/dengel/costwise-go/blob/5b3bcc8/benchmarks/support-pilot-results.md)
+The category rule saved 14.8% against all-mini and missed one direct lookup. It assigned all 30 histories to mini, recovering three of nano’s four errors. In a replay of the fixed models’ recorded answers, assigning mini to 30 tickets uniformly at random also recovered three errors on average. The rule bought accuracy on this synthetic workload. Its selection of tickets performed at the random average.
 
-![Live Costwise dashboard showing $0.000396 estimated savings, 20 of 20 passes for each policy, and zero regressions.](docs/images/live-support-pilot.jpg)
+In the earlier 20-ticket pilot all three policies scored 20/20. Category routing saved 33.3% against mini, while nano alone cost the least. Each policy ran once per dataset. Costs use provider-reported tokens and the study’s price schedule. [Working paper and results](benchmarks/routing-study/paper.md) · [Saved observations and offline replay](benchmarks/routing-study/) · [Pilot dashboard](docs/images/live-support-pilot.jpg)
 
 ## Try the offline demo
 
